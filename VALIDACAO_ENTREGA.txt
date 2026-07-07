@@ -1,0 +1,37 @@
+Validacao da entrega - PSC Modulo Avancado
+
+Este pacote foi organizado para atender aos requisitos da atividade:
+
+- terraform/provider.tf: configuracao do Terraform, providers AWS e archive.
+- terraform/variables.tf: variaveis de nome, regiao, CIDR, acesso HTTP/SSH, instancia e chave EC2.
+- terraform/vpc.tf: VPC, subnet publica, Internet Gateway, Route Table e associacao.
+- terraform/security.tf: Security Group da EC2 com regras HTTP e SSH.
+- terraform/ec2.tf: EC2 provisionada automaticamente com user_data.
+- terraform/sqs.tf: fila SQS pedidos-a-processar.
+- terraform/lambda.tf: pacote, funcao Lambda e trigger SQS.
+- terraform/iam.tf: roles e policies para EC2, SQS, Lambda e CloudWatch.
+- terraform/outputs.tf: saidas para DNS/IP da EC2, URL da aplicacao, SQS e Lambda.
+- terraform/scripts/user_data.sh.tftpl: script shell executado na EC2 para instalar e iniciar a API.
+- apps/ec2-api/app.py: APIs de Produtos e Pedidos.
+- apps/lambda/process_order.py: processamento dos pedidos recebidos via SQS.
+- README.md: documentacao de arquitetura, execucao, testes, auditoria e evidencias.
+
+Observacao:
+O Terraform deve ser executado dentro da pasta terraform:
+
+terraform init
+terraform validate
+terraform plan -out=tfplan
+terraform apply tfplan
+
+Apos o apply, preencher a secao de evidencias do README com as saidas reais da AWS.
+
+Validacao tecnica local realizada:
+
+- terraform fmt -recursive -check: aprovado.
+- terraform init -backend=false: aprovado, providers baixados com sucesso.
+- terraform validate: aprovado. Resultado: "Success! The configuration is valid."
+
+Pendencia para evidencias reais:
+
+As evidencias de EC2, SQS, Lambda/CloudWatch e terraform apply dependem de execucao em uma conta AWS com credenciais validas. Elas nao devem ser simuladas ou inventadas.

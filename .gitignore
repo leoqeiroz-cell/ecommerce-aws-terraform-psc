@@ -1,0 +1,32 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+tfplan
+*.tfplan
+terraform.tfvars
+console-output*.txt
+terraform/*.zip
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraform.lock.hcl
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local files
+.env
+*.pem
+*.ppk
+output/
+tmp/
+.tools/
+atividade-final-psc-avancado-ecommerce-aws-VALIDADO/
+*.zip
