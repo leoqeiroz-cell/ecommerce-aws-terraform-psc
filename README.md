@@ -59,8 +59,19 @@ Componentes provisionados:
 |   |-- terraform.tfvars.example
 |   `-- scripts/
 |       `-- user_data.sh.tftpl
+|-- evidencias/
+|   `-- prints de validação da execução real na AWS
+|-- relatorios/
+|   `-- Relatorio_Final_PSC_Avancado_Ecommerce_AWS.docx
 `-- README.md
 ```
+
+## 3.1 Relatório final e evidências
+
+A entrega documentada está concentrada em dois pontos:
+
+- `relatorios/Relatorio_Final_PSC_Avancado_Ecommerce_AWS.docx`: relatório técnico final, com explicação profissional da arquitetura, execução, validações, correções realizadas e conclusão.
+- `evidencias/`: conjunto de prints numerados que comprovam instalação, inicialização do Terraform, validação, plano, aplicação, execução da API, envio de pedido, consulta ao SQS, log da Lambda no CloudWatch, destruição dos recursos e desativação da chave IAM.
 
 ## 4. Pré-requisitos
 

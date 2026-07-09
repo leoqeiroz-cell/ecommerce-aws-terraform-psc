@@ -28,5 +28,6 @@ venv/
 output/
 tmp/
 .tools/
+relatorio_build/
 atividade-final-psc-avancado-ecommerce-aws-VALIDADO/
 *.zip
