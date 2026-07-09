@@ -30,11 +30,15 @@ Componentes provisionados:
 | --- | --- | --- |
 | Rede | VPC, Subnet Pública, Internet Gateway e Route Table | Disponibilizar conectividade pública controlada para a instância EC2. |
 | Segurança | Security Group | Permitir acesso HTTP para a aplicação e SSH para administração, conforme variáveis do Terraform. |
-| Computação | Amazon EC2 | Hospedar as APIs de Produtos e Pedidos. |
+| Computação | Amazon EC2 com Amazon Linux 2023 | Hospedar as APIs de Produtos e Pedidos em uma AMI atual, estável e disponível na região utilizada. |
 | Mensageria | Amazon SQS | Receber mensagens de pedidos para processamento assíncrono. |
 | Serverless | AWS Lambda | Processar eventos recebidos da fila SQS. |
 | Observabilidade | Amazon CloudWatch Logs | Registrar automaticamente a execução da Lambda. |
 | Permissões | IAM Roles e Policies | Autorizar a EC2 a enviar mensagens ao SQS e a Lambda a consumir a fila e escrever logs. |
+
+### Observação sobre a AMI da EC2
+
+A instância EC2 foi provisionada com Amazon Linux 2023. Essa escolha foi feita por ser uma imagem oficial da AWS, atual, compatível com o tipo de instância utilizado e disponível na região `us-east-1` no momento da validação. O uso do Amazon Linux 2023 também evita dependência de AMIs antigas ou indisponíveis, tornando a execução mais reproduzível para avaliação.
 
 ## 3. Estrutura do repositório
 
@@ -148,6 +152,8 @@ terraform apply tfplan
 ```
 
 Ao final, o Terraform exibirá as saídas principais, incluindo o DNS público da EC2, o endpoint HTTP da aplicação, a URL da fila SQS e o nome da função Lambda.
+
+A AMI da EC2 foi buscada dinamicamente pelo Terraform entre as imagens oficiais do Amazon Linux 2023. Essa abordagem foi adotada por disponibilidade e compatibilidade atuais, evitando fixar uma AMI antiga que poderia não existir mais ou não estar disponível para a conta/região no momento da correção.
 
 ## 7. Como acessar a aplicação na EC2
 
